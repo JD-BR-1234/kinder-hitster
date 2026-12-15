@@ -4,76 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120e1d">
-<title>Kinder-Hitster Player</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;700;900&display=swap">
+<title>Special Hitster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;700;900&family=Permanent+Marker&display=swap">
 <style>
-:root{--bg:#120e1d;--ink:#f5f0ff;--mut:#a99ec6;--pan:#1c1630;--line:#30274f;--mag:#ff2e88;--cy:#12c6f0;--ye:#ffd400}
+:root{--bg:#07060d;--ink:#f7f2ff;--mut:#b6abd6;--pan:#15101f;--line:#3a2d5c;--mag:#ff2e88;--cy:#19d3ff;--ye:#ffd21f;--pu:#a24cff;--hand:"Kalam","Permanent Marker",cursive}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);overflow-x:hidden}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-h1{font:400 24px/1 "Archivo Black",sans-serif;margin:0}h1 b{color:var(--mag);font-weight:400}
-h2{font:400 21px/1.1 "Archivo Black",sans-serif;margin:0 0 10px}
-button{font:900 17px/1.1 Nunito,sans-serif;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button.pri{background:var(--mag);border-color:var(--mag);color:#fff}button.sm{min-height:40px;font-size:15px;padding:0 14px}
-button:disabled{opacity:.4}
-.ic{min-height:44px;width:44px;padding:0;border:0;display:grid;place-items:center}
-:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding-bottom:20px}
-.disc{width:min(72vw,320px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
- background:radial-gradient(circle,#0b0913 0 17%,var(--mag) 17.5% 19%,#0b0913 19.5% 24%,#191427 24.5% 100%);box-shadow:0 0 0 3px #2a2340,0 20px 60px #0009}
-.disc::before{content:"";position:absolute;inset:6%;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff08 0 1px,transparent 1px 5px)}
-.disc i{position:absolute;inset:-3%;border-radius:50%;border:4px solid transparent;border-top-color:var(--cy);border-right-color:var(--ye);opacity:0}
-.disc.on i{opacity:1;animation:spin 2.4s linear infinite}.disc.on::before{animation:spin 6s linear infinite}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:hidden;position:relative;
+ background:radial-gradient(60% 40% at 0% 55%,#ff2e8833,transparent 70%),radial-gradient(60% 40% at 100% 50%,#19d3ff30,transparent 70%),radial-gradient(80% 30% at 50% 100%,#a24cff2a,transparent 70%),var(--bg)}
+.wrap{max-width:480px;margin:0 auto;padding:env(safe-area-inset-top) 18px calc(env(safe-area-inset-bottom) + 70px);position:relative;z-index:1}
+button{font:700 20px/1.1 var(--hand);min-height:58px;padding:0 22px;border-radius:999px;border:2.5px solid var(--cy);background:#0a0814cc;color:var(--ink);cursor:pointer;display:inline-flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 0 18px #19d3ff44,inset 0 0 12px #19d3ff22}
+button svg{flex:none}
+button.pri{background:linear-gradient(180deg,#ff4d9d,#e8106f);border-color:#ff7bb6;color:#fff;box-shadow:0 0 26px #ff2e8899,inset 0 1px 0 #ffffff55}
+button.pu{border-color:var(--pu);box-shadow:0 0 18px #a24cff55,inset 0 0 12px #a24cff22}
+button.sm{min-height:42px;font-size:17px;padding:0 16px}
+button:disabled{opacity:.45}button[hidden]{display:none}
+:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+header{position:relative;padding:18px 0 6px}
+#gear{position:absolute;right:0;top:16px;min-height:46px;font-size:17px;padding:0 14px;border-color:var(--pu);box-shadow:0 0 14px #a24cff66}
+.logo{margin:0;padding-top:50px;line-height:.85;position:relative;text-align:left;font-weight:400}
+.logo .sp{display:inline-block;font:400 clamp(38px,11vw,56px)/1 "Permanent Marker",cursive;color:#fff;transform:rotate(-9deg);text-shadow:0 2px 0 #0008}
+.logo .cr{display:inline-block;vertical-align:top;margin:-8px 0 0 6px;width:clamp(34px,9vw,48px);transform:rotate(14deg);filter:drop-shadow(0 0 8px #ffd21f99)}
+.logo .hi{display:block;font:400 clamp(58px,18vw,94px)/.95 "Permanent Marker",cursive;letter-spacing:-1px;white-space:nowrap;background:linear-gradient(95deg,#ff2e88 0 30%,#ff6a5c 42%,#19d3ff 56%,#5fe1ff 80%,#19d3ff);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-5deg);margin-top:-6px;filter:drop-shadow(0 0 16px #ff2e8855) drop-shadow(0 0 16px #19d3ff44)}
+.logo .br{display:block;height:12px;width:78%;margin:-2px 0 0 14%;background:linear-gradient(90deg,transparent,var(--ye) 12%,#ffe56a 60%,#ff2e88);border-radius:50%;transform:rotate(-6deg) skewX(-30deg);opacity:.95}
+main{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding-top:16px}
+.setup{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;padding:16px;border-radius:22px;border:2px solid transparent;
+ background:linear-gradient(#0c0916f2,#0c0916f2) padding-box,linear-gradient(90deg,var(--mag),var(--pu),var(--cy)) border-box;box-shadow:0 0 24px #ff2e8833}
+.setup[hidden]{display:none}
+.setup .dot{width:58px;height:58px;border-radius:50%;background:#1ed760;display:grid;place-items:center}
+.setup b{font:700 19px/1.2 var(--hand)}.setup span{color:var(--mut);font:400 16px/1.3 var(--hand)}
+.setup button{margin-top:8px;border-color:var(--mag);box-shadow:0 0 14px #ff2e8866;min-height:42px;font-size:17px}
+.stage{position:relative;width:100%;display:grid;place-items:center;padding:8px 0}
+.eq{position:absolute;top:8%;bottom:18%;display:flex;gap:7px;align-items:flex-end;z-index:-1}
+.eq.l{left:-18px}.eq.r{right:-18px;flex-direction:row-reverse}
+.eq i{width:20px;background:repeating-linear-gradient(to top,var(--c) 0 9px,transparent 9px 13px);opacity:.85;filter:drop-shadow(0 0 6px var(--c));transform-origin:bottom}
+.eq.l i{--c:var(--mag)}.eq.r i{--c:var(--cy)}
+body.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.disc{width:min(80vw,340px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;cursor:pointer;
+ background:repeating-radial-gradient(circle,#0b0910 0 2px,#17141f 2px 4px);box-shadow:-24px 0 60px #ff2e8877,24px 0 60px #19d3ff77,0 0 0 3px #ffffff14}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,#ff2e88aa,transparent 22%,#ffffff22 30%,transparent 40%,#19d3ffaa 55%,transparent 75%,#ffffff1a 85%,#ff2e88aa);mix-blend-mode:screen;opacity:.8}
+.disc::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent;border-top-color:var(--cy);border-left-color:var(--mag);opacity:0}
+.disc.on::after{opacity:1;animation:spin 2.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#cnt{position:relative;font:400 clamp(34px,11vw,54px)/1 "Archivo Black",sans-serif}
-#msg{color:var(--mut);margin:0;min-height:3em;max-width:30em}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.seg{display:flex;border:2px solid var(--line);border-radius:999px;padding:3px}
-.seg label{flex:1}.seg input{position:absolute;opacity:0}.seg span{display:block;padding:9px 14px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer}
-.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--cy)}
-#sol{background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:12px 18px}#sol b{display:block;font-size:20px}
+.hub{position:relative;width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0a0810 0 60%,#120e1b 61%);display:grid;place-items:center;box-shadow:0 0 0 6px #0b0910}
+.hub::before{content:"";position:absolute;inset:12%;border-radius:50%;border:5px solid var(--mag);box-shadow:0 0 18px var(--mag),inset 0 0 14px #ff2e8866}
+.hub svg{width:34%;filter:drop-shadow(0 0 8px var(--mag))}
+#cnt{position:absolute;font:400 clamp(34px,11vw,52px)/1 "Permanent Marker",cursive;color:#fff;text-shadow:0 0 14px var(--mag)}
+.disc.on .hub svg{opacity:0}
+#msg{position:relative;margin:-34px 0 0;padding:12px 26px;font:700 clamp(21px,6.4vw,28px)/1.2 var(--hand);color:#fff;max-width:100%;transform:rotate(-4deg);
+ background:linear-gradient(100deg,transparent 0,#000 6% 94%,transparent 100%);text-shadow:0 2px 0 #000}
+#msg::after{content:"";position:absolute;left:8%;right:6%;bottom:2px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--mag),var(--pu),var(--cy));transform:skewX(-30deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
+.btns .pri,.btns #play,.btns #pause{flex:1 1 150px}
+.seg{display:flex;width:100%;border-radius:999px;padding:4px;border:2px solid transparent;background:linear-gradient(#0a0814,#0a0814) padding-box,linear-gradient(90deg,var(--cy),var(--pu),var(--mag)) border-box}
+.seg label{flex:1;position:relative}.seg input{position:absolute;opacity:0}
+.seg span{display:flex;gap:6px;align-items:center;justify-content:center;padding:10px 6px;border-radius:999px;font:700 clamp(14px,3.9vw,17px)/1.1 var(--hand);cursor:pointer;white-space:nowrap}
+.seg input:checked+span{background:var(--cy);color:#06121a;box-shadow:0 0 16px #19d3ff99}
+.seg input:focus-visible+span{outline:3px solid var(--ye)}
+#sol{border-radius:18px;padding:12px 20px;border:2px solid var(--pu);box-shadow:0 0 18px #a24cff55;background:#0c0916;font-family:var(--hand)}#sol b{display:block;font-size:24px}#sol[hidden]{display:none}
+.floor{position:fixed;left:0;right:0;bottom:0;height:90px;display:flex;gap:5px;align-items:flex-end;justify-content:space-between;padding:0 4px;opacity:.55;pointer-events:none;z-index:0;
+ -webkit-mask:linear-gradient(to top,#000 30%,transparent);mask:linear-gradient(to top,#000 30%,transparent)}
+.floor i{flex:1;background:repeating-linear-gradient(to top,var(--c) 0 6px,transparent 6px 9px);transform-origin:bottom}
+body.playing .floor i{animation:eq 1.1s ease-in-out infinite alternate}
 #cam{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
 #cam[hidden]{display:none}
 .vbox{position:relative;width:min(92vw,460px);aspect-ratio:3/4;max-height:62vh;overflow:hidden;border-radius:18px;background:#16121f}
 .vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vbox .fr{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid var(--mag);border-radius:20px;box-shadow:0 0 0 100vmax #0006}
-#cam p{color:#fff;margin:0;text-align:center;max-width:30em}
-.setup{background:var(--mag);color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;width:min(100%,480px)}
-.setup button{border-color:#fff;color:#fff;min-height:44px}
-#gear{display:flex;gap:6px;align-items:center;width:auto;padding:0 12px;border:2px solid var(--line);border-radius:999px;font-size:15px}
-dialog{background:var(--pan);color:var(--ink);border:0;border-radius:20px;padding:20px;width:min(560px,94vw);max-height:90vh}dialog::backdrop{background:#000a}
+.vbox .fr{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid var(--mag);border-radius:20px;box-shadow:0 0 0 100vmax #0006,0 0 20px var(--mag)}
+#cam p{color:#fff;margin:0;text-align:center;max-width:30em;font-family:var(--hand);font-size:19px}
+dialog{background:var(--pan);color:var(--ink);border:2px solid var(--pu);border-radius:20px;padding:20px;width:min(560px,94vw);max-height:90vh;box-shadow:0 0 40px #a24cff55}dialog::backdrop{background:#000b}
+dialog button{font:800 16px/1.1 Nunito,sans-serif;min-height:46px}
+h2{font:400 26px/1.1 "Permanent Marker",cursive;margin:0 0 10px}
 label.f{display:grid;gap:5px;font-weight:700;font-size:15px;margin:12px 0}
-input[type=text]{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 12px;width:100%}
-select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 10px;width:100%}
+input[type=text],select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 12px;width:100%}
 .radio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}.radio input{width:22px;height:22px;accent-color:var(--mag);margin-top:2px}
 code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
 details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1.2em}li{margin:6px 0;font-size:15px}
-.mut{color:var(--mut)}#st{font-size:14px}
+.mut{color:var(--mut)}#st{font-size:14px}#appBox[hidden]{display:none}
 #emb{position:fixed;left:0;bottom:0;width:320px;height:80px;opacity:0;pointer-events:none;z-index:-1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Kinder-<b>Hitster</b></h1><button class="ic" id="gear" aria-label="Einstellungen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button></header>
+<div class="wrap">
+<header>
+ <h1 class="logo" aria-label="Special Hitster"><span class="sp">Special</span><svg class="cr" viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="none" stroke="#ffd21f" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="hi">HITSTER</span><span class="br"></span></h1>
+ <button id="gear" aria-label="Einstellungen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
+</header>
 <main>
- <div class="setup" id="setup" hidden><span><b>Noch nicht mit Spotify verbunden.</b><br>Einmal einrichten, dann geht's los.</span><button id="setupBtn">Jetzt einrichten</button></div>
- <div class="disc" id="disc"><i></i><span id="cnt"></span></div>
- <p id="msg">Karte ziehen, QR-Code scannen, zuhören – und dann die Karte in die Zeitleiste legen.</p>
+ <div class="setup" id="setup" hidden>
+  <div class="dot"><svg width="28" height="28" viewBox="0 0 24 24" fill="#07060d"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.4L9 8.8z"/></svg></div>
+  <div><b>Noch nicht mit Spotify verbunden.</b><br><span>Einmal einrichten, dann geht's los.</span><br><button id="setupBtn">Jetzt einrichten</button></div>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="m9 5 7 7-7 7"/></svg>
+ </div>
+ <div class="stage">
+  <div class="eq l" aria-hidden="true"></div><div class="eq r" aria-hidden="true"></div>
+  <div class="disc" id="disc" role="button" tabindex="0" aria-label="Abspielen oder pausieren"><div class="hub"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2e88" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12.5-7.5z"/></svg><span id="cnt"></span></div></div>
+ </div>
+ <p id="msg">Karte ziehen, scannen, zuhören!</p>
  <div class="btns">
-  <button class="pri" id="scan">Karte scannen</button>
-  <button id="play" hidden>Abspielen</button>
-  <button id="pause" hidden>Pause</button>
-  <button id="again" hidden>Andere Stelle</button>
+  <button class="pri" id="scan"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3 5v14l9-7zM12 5v14l9-7z"/></svg><span id="scanT">Karte scannen</span></button>
+  <button id="play" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Abspielen</button>
+  <button id="pause" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pause</button>
  </div>
+ <button id="again" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ye)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Andere Stelle</button>
  <div class="seg" role="radiogroup" aria-label="Wiedergabe-Länge">
-  <label><input type="radio" name="mode" value="rand"><span>30 s zufällig</span></label>
-  <label><input type="radio" name="mode" value="start"><span>30 s ab Anfang</span></label>
-  <label><input type="radio" name="mode" value="full"><span>Ganzer Song</span></label>
+  <label><input type="radio" name="mode" value="rand"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 s zufällig</span></label>
+  <label><input type="radio" name="mode" value="start"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5"/></svg>30 s ab Anfang</span></label>
+  <label><input type="radio" name="mode" value="full"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/></svg>Ganzer Song</span></label>
  </div>
- <button class="sm" id="reveal" hidden>Auflösen</button>
+ <button class="pu" id="reveal" hidden><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#d9ccff"/><path d="M12 17V8M7.5 12 12 7.5l4.5 4.5" stroke="#2b1a4d" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Auflösen</button>
  <div id="sol" hidden></div>
 </main>
+</div>
+<div class="floor" aria-hidden="true"></div>
 
 <div id="cam" hidden><div class="vbox"><video id="vid" playsinline muted autoplay></video><div class="fr"></div></div><p id="camMsg">QR-Code der Karte in den Rahmen halten</p>
  <div class="btns"><button class="sm" id="camSw">Kamera wechseln</button><button class="sm" id="camPh">Foto aufnehmen</button><button class="sm" id="camX">Abbrechen</button></div></div>
@@ -123,7 +168,7 @@ function parse(txt){txt=String(txt||'').trim();try{const m=/[#&?]k=([A-Za-z0-9_-
 /* ---------- Anzeige ---------- */
 const msg=t=>$('#msg').textContent=t;
 function ui(){const has=!!cur;$('#setup').hidden=!(cfg.via==='app'&&!LS.get('tok',null)?.rt);$('#play').hidden=!has||playing;$('#pause').hidden=!playing;$('#again').hidden=!has||cfg.mode==='start';$('#reveal').hidden=!has;$('#disc').classList.toggle('on',playing);
- $('#cnt').textContent=playing&&cfg.mode!=='full'?Math.ceil(left):'';$('#scan').textContent=has?'Nächste Karte':'Karte scannen'}
+ $('#cnt').textContent=playing&&cfg.mode!=='full'?Math.ceil(left):'';$('#scanT').textContent=has?'Nächste Karte':'Karte scannen';document.body.classList.toggle('playing',playing)}
 function stopTimer(){clearInterval(timer);timer=0}
 function startTimer(){stopTimer();if(cfg.mode==='full'){ui();return}const t0=Date.now(),l0=left;timer=setInterval(()=>{left=Math.max(0,l0-(Date.now()-t0)/1000);if(left<=0){stopTimer();doPause(true);msg('Zeit ist um! Wann ist der Song erschienen?')}ui()},200);ui()}
 async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
@@ -219,7 +264,10 @@ $('#camSw').onclick=async()=>{if(cams.length<2)return;const cur=stream?.getVideo
 $('#camPh').onclick=()=>$('#phIn').click();
 $('#phIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#cam').hidden=false;$('#camMsg').textContent='Lese Foto …';
  try{await getDet();const bm=await createImageBitmap(f);const t=await decodeSrc(bm,bm.width,bm.height);if(!t){$('#camMsg').textContent='Kein QR-Code erkannt – Karte bildfüllend und scharf fotografieren.';return}hit(t)}catch(err){$('#camMsg').textContent='Foto konnte nicht gelesen werden.'}};
-$('#scan').onclick=openCam;$('#camX').onclick=closeCam;
+$('#scan').onclick=openCam;
+const discAct=()=>{if(!cur){openCam();return}if(playing)doPause();else $('#play').click()};$('#disc').onclick=discAct;$('#disc').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();discAct()}};
+{const mk=(n,c)=>Array.from({length:n},(_,i)=>`<i style="height:${30+Math.round(Math.abs(Math.sin(i*1.7+n))*70)}%;animation-delay:${(i*0.13)%0.9}s${c?';--c:'+c(i,n):''}"></i>`).join('');
+ document.querySelectorAll('.eq').forEach(e=>e.innerHTML=mk(3));document.querySelector('.floor').innerHTML=mk(28,(i,n)=>i<n/2?'#a24cff':'#19d3ff')}$('#camX').onclick=closeCam;
 
 /* ---------- Einstellungen ---------- */
 function alertSet(t){$('#set').showModal();$('#st').textContent=t}
