@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120e1d">
+<title>Kinder-Hitster Player</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#120e1d;--ink:#f5f0ff;--mut:#a99ec6;--pan:#1c1630;--line:#30274f;--mag:#ff2e88;--cy:#12c6f0;--ye:#ffd400}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+h1{font:400 24px/1 "Archivo Black",sans-serif;margin:0}h1 b{color:var(--mag);font-weight:400}
+h2{font:400 21px/1.1 "Archivo Black",sans-serif;margin:0 0 10px}
+button{font:900 17px/1.1 Nunito,sans-serif;min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.pri{background:var(--mag);border-color:var(--mag);color:#fff}button.sm{min-height:40px;font-size:15px;padding:0 14px}
+button:disabled{opacity:.4}
+.ic{min-height:44px;width:44px;padding:0;border:0;display:grid;place-items:center}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding-bottom:20px}
+.disc{width:min(72vw,320px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
+ background:radial-gradient(circle,#0b0913 0 17%,var(--mag) 17.5% 19%,#0b0913 19.5% 24%,#191427 24.5% 100%);box-shadow:0 0 0 3px #2a2340,0 20px 60px #0009}
+.disc::before{content:"";position:absolute;inset:6%;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff08 0 1px,transparent 1px 5px)}
+.disc i{position:absolute;inset:-3%;border-radius:50%;border:4px solid transparent;border-top-color:var(--cy);border-right-color:var(--ye);opacity:0}
+.disc.on i{opacity:1;animation:spin 2.4s linear infinite}.disc.on::before{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cnt{position:relative;font:400 clamp(34px,11vw,54px)/1 "Archivo Black",sans-serif}
+#msg{color:var(--mut);margin:0;min-height:3em;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.seg{display:flex;border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg label{flex:1}.seg input{position:absolute;opacity:0}.seg span{display:block;padding:9px 14px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--cy)}
+#sol{background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:12px 18px}#sol b{display:block;font-size:20px}
+#cam{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#cam video{width:100%;max-height:75vh;object-fit:cover}#cam .fr{position:absolute;width:min(64vw,300px);aspect-ratio:1;border:4px solid var(--mag);border-radius:22px;box-shadow:0 0 0 100vmax #0007;top:50%;left:50%;transform:translate(-50%,-62%)}
+#cam p{position:relative;color:#fff;margin:0}
+dialog{background:var(--pan);color:var(--ink);border:0;border-radius:20px;padding:20px;width:min(560px,94vw);max-height:90vh}dialog::backdrop{background:#000a}
+label.f{display:grid;gap:5px;font-weight:700;font-size:15px;margin:12px 0}
+input[type=text]{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 12px;width:100%}
+select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 10px;width:100%}
+.radio{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}.radio input{width:22px;height:22px;accent-color:var(--mag);margin-top:2px}
+code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1.2em}li{margin:6px 0;font-size:15px}
+.mut{color:var(--mut)}#st{font-size:14px}
+#emb{position:fixed;left:0;bottom:0;width:320px;height:80px;opacity:0;pointer-events:none;z-index:-1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Kinder-<b>Hitster</b></h1><button class="ic" id="gear" aria-label="Einstellungen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<main>
+ <div class="disc" id="disc"><i></i><span id="cnt"></span></div>
+ <p id="msg">Karte ziehen, QR-Code scannen, zuhören – und dann die Karte in die Zeitleiste legen.</p>
+ <div class="btns">
+  <button class="pri" id="scan">Karte scannen</button>
+  <button id="play" hidden>Abspielen</button>
+  <button id="pause" hidden>Pause</button>
+  <button id="again" hidden>Andere Stelle</button>
+ </div>
+ <div class="seg" role="radiogroup" aria-label="Wiedergabe-Länge">
+  <label><input type="radio" name="mode" value="rand"><span>30 s zufällig</span></label>
+  <label><input type="radio" name="mode" value="start"><span>30 s ab Anfang</span></label>
+  <label><input type="radio" name="mode" value="full"><span>Ganzer Song</span></label>
+ </div>
+ <button class="sm" id="reveal" hidden>Auflösen</button>
+ <div id="sol" hidden></div>
+</main>
+
+<div id="cam" hidden><video id="vid" playsinline muted></video><div class="fr"></div><p id="camMsg">QR-Code der Karte in den Rahmen halten</p><button id="camX">Abbrechen</button></div>
+
+<dialog id="set">
+ <h2>Einstellungen</h2>
+ <p class="mut" id="st" style="margin-top:0"></p>
+ <div class="radio"><input type="radio" name="via" id="viaApp" value="app"><label for="viaApp"><b>Über die Spotify-App</b> (empfohlen)<br><span class="mut">Spielt in deiner Spotify-App, auch heruntergeladene Songs. Einmalige Einrichtung nötig.</span></label></div>
+ <div class="radio"><input type="radio" name="via" id="viaWeb" value="web"><label for="viaWeb"><b>Im Browser</b> (ohne Einrichtung)<br><span class="mut">Spielt hier im Browser. Ganze Songs nur, wenn du im Browser bei open.spotify.com angemeldet bist, sonst Ausschnitte.</span></label></div>
+ <div id="appBox">
+  <label class="f">Spotify Client ID<input type="text" id="cid" autocomplete="off" spellcheck="false" placeholder="32 Zeichen aus dem Spotify-Dashboard"></label>
+  <p style="font-size:14px;margin:0">Redirect URI für das Dashboard: <code id="redir"></code> <button class="sm" id="cpy">Kopieren</button></p>
+  <div class="btns" style="justify-content:flex-start;margin-top:12px"><button class="pri sm" id="login">Mit Spotify verbinden</button><button class="sm" id="logout">Trennen</button></div>
+  <label class="f">Abspielen auf<select id="devSel"><option value="">Automatisch (dieses Handy)</option></select></label>
+  <button class="sm" id="devBtn">Geräte suchen</button>
+  <details><summary>Einrichtung Schritt für Schritt</summary><ol>
+   <li>Am Computer <b>developer.spotify.com/dashboard</b> öffnen und mit deinem Spotify-Konto (Premium) anmelden.</li>
+   <li>„Create app“: Name z. B. „Kinder-Hitster“, Beschreibung beliebig.</li>
+   <li>Bei „Redirect URIs“ genau die Adresse oben eintragen und hinzufügen.</li>
+   <li>Bei „Which API/SDKs are you planning to use?“ <b>Web API</b> anhaken, speichern.</li>
+   <li>In den App-Einstellungen die <b>Client ID</b> kopieren und hier einfügen.</li>
+   <li>Unter „User Management“ dein eigenes Konto eintragen (Name + E-Mail des Spotify-Kontos). Bis zu 5 Konten sind möglich.</li>
+   <li>Hier „Mit Spotify verbinden“ tippen und zustimmen.</li>
+  </ol></details>
+ </div>
+ <div class="btns" style="justify-content:flex-end;margin-top:16px"><button id="setX">Fertig</button></div>
+</dialog>
+<div id="emb" aria-hidden="true"><div id="embEl"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('khp.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('khp.'+k,JSON.stringify(v))}catch(e){}}};
+const cfg=Object.assign({via:'app',cid:'',mode:'rand',dev:''},LS.get('cfg',{}));
+const saveCfg=()=>LS.set('cfg',cfg);
+const REDIR=location.origin+location.pathname;
+const KX='kinderhitster';
+let cur=null,timer=0,left=0,playing=false,wake=null;
+
+/* ---------- Karten-Code ---------- */
+function dec(p){p=p.replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';const b=atob(p);let r='';for(let i=0;i<b.length;i++)r+=String.fromCharCode(b.charCodeAt(i)^KX.charCodeAt(i%KX.length));const s=decodeURIComponent(escape(r));
+ if(s[0]==='i')return{id:s.slice(1)};const[t,a]=s.slice(1).split('\u0001');return{t,a}}
+function parse(txt){txt=String(txt||'').trim();try{const m=/[#&?]k=([A-Za-z0-9_-]+)/.exec(txt)||/^KH1\.([A-Za-z0-9_-]+)$/.exec(txt);if(m)return dec(m[1])}catch(e){return null}
+ const sp=/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]{22})/.exec(txt)||/spotify:track:([A-Za-z0-9]{22})/.exec(txt);return sp?{id:sp[1]}:null}
+
+/* ---------- Anzeige ---------- */
+const msg=t=>$('#msg').textContent=t;
+function ui(){const has=!!cur;$('#play').hidden=!has||playing;$('#pause').hidden=!playing;$('#again').hidden=!has||cfg.mode==='start';$('#reveal').hidden=!has;$('#disc').classList.toggle('on',playing);
+ $('#cnt').textContent=playing&&cfg.mode!=='full'?Math.ceil(left):'';$('#scan').textContent=has?'Nächste Karte':'Karte scannen'}
+function stopTimer(){clearInterval(timer);timer=0}
+function startTimer(){stopTimer();if(cfg.mode==='full'){ui();return}const t0=Date.now(),l0=left;timer=setInterval(()=>{left=Math.max(0,l0-(Date.now()-t0)/1000);if(left<=0){stopTimer();doPause(true);msg('Zeit ist um! Wann ist der Song erschienen?')}ui()},200);ui()}
+async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
+
+/* ---------- Spotify-Anmeldung (PKCE) ---------- */
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function login(){if(!/^[0-9a-f]{32}$/i.test(cfg.cid)){alertSet('Bitte zuerst die Client ID eintragen.');return}
+ const v=b64u(crypto.getRandomValues(new Uint8Array(48))),ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))),state=b64u(crypto.getRandomValues(new Uint8Array(12)));
+ LS.set('pkce',{v,state});
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:cfg.cid,response_type:'code',redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,state,scope:'user-modify-playback-state user-read-playback-state'})}
+async function tokenReq(body){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:cfg.cid,...body})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.error||'Anmeldung fehlgeschlagen');
+ const old=LS.get('tok',{});LS.set('tok',{at:j.access_token,rt:j.refresh_token||old.rt,exp:Date.now()+(j.expires_in||3600)*1000});}
+async function finishLogin(){const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return;
+ const p=LS.get('pkce',{});const pend=sessionStorage.getItem('khp.pend')||'';history.replaceState(null,'',REDIR+pend);sessionStorage.removeItem('khp.pend');
+ if(q.get('error')){msg('Spotify-Verbindung abgebrochen: '+q.get('error'));return}
+ if(q.get('state')!==p.state){msg('Anmeldung ungültig – bitte erneut verbinden.');return}
+ try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIR,code_verifier:p.v});msg('Mit Spotify verbunden. Karte scannen!')}catch(e){msg('Anmeldung fehlgeschlagen: '+e.message)}}
+async function token(){const t=LS.get('tok',null);if(!t||!t.rt)throw new Error('Noch nicht mit Spotify verbunden – Zahnrad oben rechts.');
+ if(Date.now()>t.exp-60000){try{await tokenReq({grant_type:'refresh_token',refresh_token:t.rt})}catch(e){LS.set('tok',null);throw new Error('Spotify-Verbindung abgelaufen – bitte neu verbinden.')}}return LS.get('tok').at}
+async function api(method,path,body,retry){const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:{Authorization:'Bearer '+await token(),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+ if(r.status===401&&!retry){const t=LS.get('tok',{});t.exp=0;LS.set('tok',t);return api(method,path,body,true)}
+ if(r.status===204||r.status===202)return null;const j=await r.json().catch(()=>null);
+ if(!r.ok){const m=j?.error?.message||('Fehler '+r.status);const e=new Error(r.status===404&&/device/i.test(m)?'Spotify-App nicht erreichbar. Öffne kurz Spotify, tippe einen Song an und pausiere ihn – dann hier erneut versuchen.':r.status===403?'Spotify hat abgelehnt ('+m+'). Ist dein Konto im Dashboard unter „User Management“ eingetragen und Premium aktiv?':m);e.status=r.status;throw e}
+ return j}
+async function device(){const d=(await api('GET','/me/player/devices'))?.devices||[];
+ const x=d.find(v=>v.id===cfg.dev)||d.find(v=>v.is_active)||d.find(v=>v.type==='Smartphone')||d[0];
+ if(!x)throw new Error('Keine Spotify-App gefunden. Öffne kurz Spotify, tippe einen Song an und pausiere ihn – dann hier erneut versuchen.');return x.id}
+
+/* ---------- Song finden ---------- */
+async function trackOf(c){if(c.info)return c.info;let id=c.id,t=null;
+ if(!id){if(cfg.via!=='app')throw new Error('Für diese Karte fehlt die Spotify-ID. Im Browser-Modus geht das nicht – nutze den Spotify-App-Modus oder trag die ID in der Karten-App nach.');
+  const r=await api('GET','/search?'+new URLSearchParams({q:`track:${c.t} artist:${c.a}`,type:'track',limit:'1'}));t=r?.tracks?.items?.[0];
+  if(!t){const r2=await api('GET','/search?'+new URLSearchParams({q:`${c.t} ${c.a}`,type:'track',limit:'1'}));t=r2?.tracks?.items?.[0]}
+  if(!t)throw new Error('Song auf Spotify nicht gefunden.');id=t.id}
+ else if(cfg.via==='app')t=await api('GET','/tracks/'+id);
+ c.info={id,dur:t?.duration_ms||0,name:t?.name||c.t||'',artist:t?(t.artists||[]).map(a=>a.name).join(', '):(c.a||'')};return c.info}
+function startPos(dur){if(cfg.mode!=='rand'||!dur||dur<70000)return 0;const a=dur*.12,b=dur-36000;return Math.floor(a+Math.random()*Math.max(0,b-a))}
+
+/* ---------- Wiedergabe: Spotify-App ---------- */
+async function playApp(){const i=await trackOf(cur);const dev=await device();
+ await api('PUT','/me/player/play?device_id='+encodeURIComponent(dev),{uris:['spotify:track:'+i.id],position_ms:startPos(i.dur)});cur.dev=dev}
+
+/* ---------- Wiedergabe: Browser ---------- */
+let embP=null,ctrl=null,embDur=0,seekTo=-1,embReady=null;
+function loadEmbed(){return embP||(embP=new Promise((res,rej)=>{window.onSpotifyIframeApiReady=API=>{API.createController($('#embEl'),{width:300,height:80,uri:'spotify:track:4uLU6hMCjMI75M1A2tKUQC'},c=>{ctrl=c;c.addListener('playback_update',e=>{const d=e.data||{};if(d.duration)embDur=d.duration;
+   if(seekTo===-2&&embDur){seekTo=-1;const p=startPos(embDur);if(p>0)c.seek(p/1000)}});c.addListener('ready',()=>{embReady&&embReady()});res(c)})};
+ const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;s.onerror=()=>rej(new Error('Spotify-Player konnte nicht geladen werden (Internet?).'));document.head.appendChild(s)}))}
+async function prepWeb(){const i=await trackOf(cur);await loadEmbed();await new Promise(r=>{embReady=r;embDur=0;ctrl.loadUri('spotify:track:'+i.id);setTimeout(r,2500)})}
+function playWeb(){seekTo=cfg.mode==='rand'?-2:-1;ctrl.play()}
+
+/* ---------- Steuerung ---------- */
+async function start(fresh){if(!cur)return;cur.started=true;keepAwake();$('#play').disabled=true;msg('Starte …');
+ try{if(cfg.via==='app')await playApp();else{if(!ctrl||fresh===undefined)await prepWeb();playWeb()}
+  playing=true;left=30;msg(cfg.mode==='full'?'Hör gut zu …':'Hör gut zu … 30 Sekunden');startTimer()}
+ catch(e){playing=false;msg(e.message);ui()}$('#play').disabled=false}
+async function doPause(auto){stopTimer();playing=false;ui();try{if(cfg.via==='app'){if(cur?.dev)await api('PUT','/me/player/pause?device_id='+encodeURIComponent(cur.dev))}else ctrl&&ctrl.pause()}catch(e){if(!auto)msg(e.message)}}
+async function resume(){if(left<=0&&cfg.mode!=='full')return start(true);keepAwake();
+ try{if(cfg.via==='app')await api('PUT','/me/player/play?device_id='+encodeURIComponent(cur.dev||await device()));else ctrl.resume();playing=true;startTimer()}catch(e){msg(e.message)}}
+async function loadCard(c){await doPause(true);cur=c;$('#sol').hidden=true;left=30;
+ if(cfg.via==='app'){ui();await start()}else{msg('Lade Song …');ui();try{await prepWeb();msg('Bereit – tippe auf „Abspielen“.')}catch(e){msg(e.message)}ui()}}
+
+$('#play').onclick=()=>playing?null:(cur&&cur.started?resume():(cur.started=true,start(true)));
+$('#pause').onclick=()=>doPause();
+$('#again').onclick=()=>{left=30;start(true)};
+$('#reveal').onclick=async()=>{const el=$('#sol');el.hidden=false;el.textContent='';try{const i=cur.info||(cfg.via==='app'?await trackOf(cur):{name:cur.t||'',artist:cur.a||''});
+ const b=document.createElement('b');b.textContent=i.name||'Titel siehe Kartenrückseite';const s=document.createElement('span');s.textContent=i.artist||'';el.append(b,s)}catch(e){el.textContent='Siehe Kartenrückseite'}};
+document.querySelectorAll('input[name=mode]').forEach(r=>{r.checked=r.value===cfg.mode;r.onchange=()=>{cfg.mode=r.value;saveCfg();ui()}});
+
+/* ---------- Scanner ---------- */
+let stream=null,scanning=false,jsqrP=null;
+const loadJsQR=()=>jsqrP||(jsqrP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=res;s.onerror=()=>rej(new Error('Scanner konnte nicht geladen werden.'));document.head.appendChild(s)}));
+async function openCam(){if(!navigator.mediaDevices?.getUserMedia){msg('Kamera nicht verfügbar. Die Seite muss über https geöffnet sein.');return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}catch(e){msg('Kein Kamerazugriff: '+e.message);return}
+ const v=$('#vid');v.srcObject=stream;$('#cam').hidden=false;$('#camMsg').textContent='QR-Code der Karte in den Rahmen halten';await v.play().catch(()=>{});scanning=true;
+ let det=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+ if(!det)try{await loadJsQR()}catch(e){$('#camMsg').textContent=e.message}
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const tick=async()=>{if(!scanning)return;let txt=null;try{if(v.readyState>=2){if(det){const r=await det.detect(v);txt=r[0]?.rawValue}else if(window.jsQR){const w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);txt=jsQR(cx.getImageData(0,0,w,h).data,w,h)?.data}}}catch(e){}
+  if(txt){const c=parse(txt);if(c){closeCam();navigator.vibrate?.(60);loadCard(c);return}$('#camMsg').textContent='Das ist keine Kinder-Hitster-Karte.'}setTimeout(tick,160)};tick()}
+function closeCam(){scanning=false;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;$('#cam').hidden=true}
+$('#scan').onclick=openCam;$('#camX').onclick=closeCam;
+
+/* ---------- Einstellungen ---------- */
+function alertSet(t){$('#set').showModal();$('#st').textContent=t}
+function renderSet(){$('#viaApp').checked=cfg.via==='app';$('#viaWeb').checked=cfg.via==='web';$('#appBox').hidden=cfg.via!=='app';$('#cid').value=cfg.cid;$('#redir').textContent=REDIR;
+ const t=LS.get('tok',null);$('#st').textContent=cfg.via!=='app'?'Browser-Modus aktiv.':t?.rt?'Verbunden mit Spotify ✓':'Noch nicht verbunden.'}
+$('#gear').onclick=()=>{renderSet();$('#set').showModal()};$('#setX').onclick=()=>$('#set').close();
+document.querySelectorAll('input[name=via]').forEach(r=>r.onchange=()=>{cfg.via=r.value;saveCfg();if(cur)cur.info=null;renderSet()});
+$('#cid').onchange=e=>{cfg.cid=e.target.value.trim();saveCfg()};
+$('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(REDIR);$('#cpy').textContent='Kopiert'}catch(e){}};
+$('#login').onclick=()=>{cfg.cid=$('#cid').value.trim();saveCfg();login()};
+$('#logout').onclick=()=>{LS.set('tok',null);renderSet()};
+$('#devBtn').onclick=async()=>{const s=$('#devSel');try{const d=(await api('GET','/me/player/devices'))?.devices||[];s.innerHTML='<option value="">Automatisch (dieses Handy)</option>'+d.map(x=>`<option value="${x.id.replace(/[^A-Za-z0-9]/g,'')}">${x.name.replace(/[<>&"]/g,'')} (${x.type.replace(/[<>&"]/g,'')})</option>`).join('');s.value=cfg.dev;$('#st').textContent=d.length?d.length+' Gerät(e) gefunden.':'Kein Gerät gefunden – Spotify-App kurz öffnen.'}catch(e){$('#st').textContent=e.message}};
+$('#devSel').onchange=e=>{cfg.dev=e.target.value;saveCfg()};
+
+/* ---------- Start ---------- */
+(async()=>{
+ await finishLogin();
+ const pend=location.hash;
+ if(cfg.via==='app'&&!LS.get('tok',null)?.rt){if(/[#&]k=/.test(pend))sessionStorage.setItem('khp.pend',pend);msg('Willkommen! Einmal einrichten: Zahnrad oben rechts.')}
+ if(/[#&]k=/.test(pend)){const c=parse(pend);history.replaceState(null,'',REDIR);if(c){cur=c;ui();if(cfg.via==='app'&&LS.get('tok',null)?.rt)start();else msg('Karte erkannt – tippe auf „Abspielen“.')}}
+ ui()})();
+}
+</script>
+</body>
+</html>
