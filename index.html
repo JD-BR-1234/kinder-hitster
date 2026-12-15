@@ -33,9 +33,15 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .seg label{flex:1}.seg input{position:absolute;opacity:0}.seg span{display:block;padding:9px 14px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap;cursor:pointer}
 .seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--cy)}
 #sol{background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:12px 18px}#sol b{display:block;font-size:20px}
-#cam{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-#cam video{width:100%;max-height:75vh;object-fit:cover}#cam .fr{position:absolute;width:min(64vw,300px);aspect-ratio:1;border:4px solid var(--mag);border-radius:22px;box-shadow:0 0 0 100vmax #0007;top:50%;left:50%;transform:translate(-50%,-62%)}
-#cam p{position:relative;color:#fff;margin:0}
+#cam{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+#cam[hidden]{display:none}
+.vbox{position:relative;width:min(92vw,460px);aspect-ratio:3/4;max-height:62vh;overflow:hidden;border-radius:18px;background:#16121f}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vbox .fr{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid var(--mag);border-radius:20px;box-shadow:0 0 0 100vmax #0006}
+#cam p{color:#fff;margin:0;text-align:center;max-width:30em}
+.setup{background:var(--mag);color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left;width:min(100%,480px)}
+.setup button{border-color:#fff;color:#fff;min-height:44px}
+#gear{display:flex;gap:6px;align-items:center;width:auto;padding:0 12px;border:2px solid var(--line);border-radius:999px;font-size:15px}
 dialog{background:var(--pan);color:var(--ink);border:0;border-radius:20px;padding:20px;width:min(560px,94vw);max-height:90vh}dialog::backdrop{background:#000a}
 label.f{display:grid;gap:5px;font-weight:700;font-size:15px;margin:12px 0}
 input[type=text]{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:6px 12px;width:100%}
@@ -49,8 +55,9 @@ details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1
 </style>
 </head>
 <body>
-<header><h1>Kinder-<b>Hitster</b></h1><button class="ic" id="gear" aria-label="Einstellungen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<header><h1>Kinder-<b>Hitster</b></h1><button class="ic" id="gear" aria-label="Einstellungen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button></header>
 <main>
+ <div class="setup" id="setup" hidden><span><b>Noch nicht mit Spotify verbunden.</b><br>Einmal einrichten, dann geht's los.</span><button id="setupBtn">Jetzt einrichten</button></div>
  <div class="disc" id="disc"><i></i><span id="cnt"></span></div>
  <p id="msg">Karte ziehen, QR-Code scannen, zuhören – und dann die Karte in die Zeitleiste legen.</p>
  <div class="btns">
@@ -68,7 +75,9 @@ details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1
  <div id="sol" hidden></div>
 </main>
 
-<div id="cam" hidden><video id="vid" playsinline muted></video><div class="fr"></div><p id="camMsg">QR-Code der Karte in den Rahmen halten</p><button id="camX">Abbrechen</button></div>
+<div id="cam" hidden><div class="vbox"><video id="vid" playsinline muted autoplay></video><div class="fr"></div></div><p id="camMsg">QR-Code der Karte in den Rahmen halten</p>
+ <div class="btns"><button class="sm" id="camSw">Kamera wechseln</button><button class="sm" id="camPh">Foto aufnehmen</button><button class="sm" id="camX">Abbrechen</button></div></div>
+<input type="file" id="phIn" accept="image/*" capture="environment" hidden>
 
 <dialog id="set">
  <h2>Einstellungen</h2>
@@ -113,7 +122,7 @@ function parse(txt){txt=String(txt||'').trim();try{const m=/[#&?]k=([A-Za-z0-9_-
 
 /* ---------- Anzeige ---------- */
 const msg=t=>$('#msg').textContent=t;
-function ui(){const has=!!cur;$('#play').hidden=!has||playing;$('#pause').hidden=!playing;$('#again').hidden=!has||cfg.mode==='start';$('#reveal').hidden=!has;$('#disc').classList.toggle('on',playing);
+function ui(){const has=!!cur;$('#setup').hidden=!(cfg.via==='app'&&!LS.get('tok',null)?.rt);$('#play').hidden=!has||playing;$('#pause').hidden=!playing;$('#again').hidden=!has||cfg.mode==='start';$('#reveal').hidden=!has;$('#disc').classList.toggle('on',playing);
  $('#cnt').textContent=playing&&cfg.mode!=='full'?Math.ceil(left):'';$('#scan').textContent=has?'Nächste Karte':'Karte scannen'}
 function stopTimer(){clearInterval(timer);timer=0}
 function startTimer(){stopTimer();if(cfg.mode==='full'){ui();return}const t0=Date.now(),l0=left;timer=setInterval(()=>{left=Math.max(0,l0-(Date.now()-t0)/1000);if(left<=0){stopTimer();doPause(true);msg('Zeit ist um! Wann ist der Song erschienen?')}ui()},200);ui()}
@@ -133,7 +142,7 @@ async function finishLogin(){const q=new URLSearchParams(location.search);if(!q.
  if(q.get('error')){msg('Spotify-Verbindung abgebrochen: '+q.get('error'));return}
  if(q.get('state')!==p.state){msg('Anmeldung ungültig – bitte erneut verbinden.');return}
  try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIR,code_verifier:p.v});msg('Mit Spotify verbunden. Karte scannen!')}catch(e){msg('Anmeldung fehlgeschlagen: '+e.message)}}
-async function token(){const t=LS.get('tok',null);if(!t||!t.rt)throw new Error('Noch nicht mit Spotify verbunden – Zahnrad oben rechts.');
+async function token(){const t=LS.get('tok',null);if(!t||!t.rt)throw new Error('Noch nicht mit Spotify verbunden – tippe auf „Einstellungen“.');
  if(Date.now()>t.exp-60000){try{await tokenReq({grant_type:'refresh_token',refresh_token:t.rt})}catch(e){LS.set('tok',null);throw new Error('Spotify-Verbindung abgelaufen – bitte neu verbinden.')}}return LS.get('tok').at}
 async function api(method,path,body,retry){const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:{Authorization:'Bearer '+await token(),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
  if(r.status===401&&!retry){const t=LS.get('tok',{});t.exp=0;LS.set('tok',t);return api(method,path,body,true)}
@@ -187,22 +196,36 @@ document.querySelectorAll('input[name=mode]').forEach(r=>{r.checked=r.value===cf
 /* ---------- Scanner ---------- */
 let stream=null,scanning=false,jsqrP=null;
 const loadJsQR=()=>jsqrP||(jsqrP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=res;s.onerror=()=>rej(new Error('Scanner konnte nicht geladen werden.'));document.head.appendChild(s)}));
-async function openCam(){if(!navigator.mediaDevices?.getUserMedia){msg('Kamera nicht verfügbar. Die Seite muss über https geöffnet sein.');return}
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}catch(e){msg('Kein Kamerazugriff: '+e.message);return}
- const v=$('#vid');v.srcObject=stream;$('#cam').hidden=false;$('#camMsg').textContent='QR-Code der Karte in den Rahmen halten';await v.play().catch(()=>{});scanning=true;
- let det=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
- if(!det)try{await loadJsQR()}catch(e){$('#camMsg').textContent=e.message}
- const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
- const tick=async()=>{if(!scanning)return;let txt=null;try{if(v.readyState>=2){if(det){const r=await det.detect(v);txt=r[0]?.rawValue}else if(window.jsQR){const w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);txt=jsQR(cx.getImageData(0,0,w,h).data,w,h)?.data}}}catch(e){}
-  if(txt){const c=parse(txt);if(c){closeCam();navigator.vibrate?.(60);loadCard(c);return}$('#camMsg').textContent='Das ist keine Kinder-Hitster-Karte.'}setTimeout(tick,160)};tick()}
+let cams=[],det=null,detP=null;
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function getDet(){return detP||(detP=(async()=>{try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}if(!det)await loadJsQR();})())}
+async function decodeSrc(src,w,h){if(det){const r=await det.detect(src);if(r[0])return r[0].rawValue}if(window.jsQR){const s=Math.min(1,900/Math.max(w,h));cv.width=Math.round(w*s);cv.height=Math.round(h*s);cx.drawImage(src,0,0,cv.width,cv.height);return jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height)?.data||null}return null}
+function hit(txt){const c=parse(txt);if(c){closeCam();navigator.vibrate?.(60);loadCard(c);return true}$('#camMsg').textContent='Das ist keine Kinder-Hitster-Karte.';return false}
+async function startStream(){stream&&stream.getTracks().forEach(t=>t.stop());const v=$('#vid');
+ const c=cfg.camId?{deviceId:{exact:cfg.camId}}:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}};
+ try{stream=await navigator.mediaDevices.getUserMedia({video:c,audio:false})}catch(e){if(cfg.camId){cfg.camId='';saveCfg();return startStream()}throw e}
+ v.srcObject=stream;await v.play().catch(()=>{});
+ try{cams=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){}
+ $('#camSw').hidden=cams.length<2;
+ setTimeout(()=>{if(!scanning)return;let dark=v.videoWidth===0;if(!dark){try{cv.width=32;cv.height=32;cx.drawImage(v,0,0,32,32);const d=cx.getImageData(0,0,32,32).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];dark=s/(d.length/4*3)<4}catch(e){}}
+  if(dark)$('#camMsg').textContent=cams.length>1?'Kein Kamerabild? Tippe auf „Kamera wechseln“ – oder nimm ein Foto auf.':'Kein Kamerabild? Tippe auf „Foto aufnehmen“.'},2500)}
+async function openCam(){if(!navigator.mediaDevices?.getUserMedia){$('#phIn').click();return}
+ $('#cam').hidden=false;$('#camMsg').textContent='Kamera startet …';scanning=true;
+ try{await startStream();$('#camMsg').textContent='QR-Code der Karte in den Rahmen halten'}catch(e){$('#camMsg').textContent='Kein Kamerazugriff ('+e.name+'). Erlaube die Kamera in den Chrome-Website-Einstellungen oder nutze „Foto aufnehmen“.';return}
+ getDet().catch(e=>$('#camMsg').textContent=e.message);
+ const v=$('#vid');const tick=async()=>{if(!scanning)return;try{if(v.readyState>=2&&v.videoWidth&&detP){const t=await decodeSrc(v,v.videoWidth,v.videoHeight);if(t&&hit(t))return}}catch(e){}setTimeout(tick,180)};tick()}
 function closeCam(){scanning=false;stream&&stream.getTracks().forEach(t=>t.stop());stream=null;$('#cam').hidden=true}
+$('#camSw').onclick=async()=>{if(cams.length<2)return;const cur=stream?.getVideoTracks()[0]?.getSettings?.().deviceId;const i=cams.findIndex(d=>d.deviceId===cur);cfg.camId=cams[(i+1)%cams.length].deviceId;saveCfg();$('#camMsg').textContent='Wechsle Kamera …';try{await startStream();$('#camMsg').textContent='QR-Code der Karte in den Rahmen halten'}catch(e){$('#camMsg').textContent='Diese Kamera geht nicht – nochmal wechseln.'}};
+$('#camPh').onclick=()=>$('#phIn').click();
+$('#phIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#cam').hidden=false;$('#camMsg').textContent='Lese Foto …';
+ try{await getDet();const bm=await createImageBitmap(f);const t=await decodeSrc(bm,bm.width,bm.height);if(!t){$('#camMsg').textContent='Kein QR-Code erkannt – Karte bildfüllend und scharf fotografieren.';return}hit(t)}catch(err){$('#camMsg').textContent='Foto konnte nicht gelesen werden.'}};
 $('#scan').onclick=openCam;$('#camX').onclick=closeCam;
 
 /* ---------- Einstellungen ---------- */
 function alertSet(t){$('#set').showModal();$('#st').textContent=t}
 function renderSet(){$('#viaApp').checked=cfg.via==='app';$('#viaWeb').checked=cfg.via==='web';$('#appBox').hidden=cfg.via!=='app';$('#cid').value=cfg.cid;$('#redir').textContent=REDIR;
  const t=LS.get('tok',null);$('#st').textContent=cfg.via!=='app'?'Browser-Modus aktiv.':t?.rt?'Verbunden mit Spotify ✓':'Noch nicht verbunden.'}
-$('#gear').onclick=()=>{renderSet();$('#set').showModal()};$('#setX').onclick=()=>$('#set').close();
+$('#gear').onclick=$('#setupBtn').onclick=()=>{renderSet();$('#set').showModal()};$('#set').addEventListener('close',ui);$('#setX').onclick=()=>$('#set').close();
 document.querySelectorAll('input[name=via]').forEach(r=>r.onchange=()=>{cfg.via=r.value;saveCfg();if(cur)cur.info=null;renderSet()});
 $('#cid').onchange=e=>{cfg.cid=e.target.value.trim();saveCfg()};
 $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(REDIR);$('#cpy').textContent='Kopiert'}catch(e){}};
@@ -215,7 +238,7 @@ $('#devSel').onchange=e=>{cfg.dev=e.target.value;saveCfg()};
 (async()=>{
  await finishLogin();
  const pend=location.hash;
- if(cfg.via==='app'&&!LS.get('tok',null)?.rt){if(/[#&]k=/.test(pend))sessionStorage.setItem('khp.pend',pend);msg('Willkommen! Einmal einrichten: Zahnrad oben rechts.')}
+ if(cfg.via==='app'&&!LS.get('tok',null)?.rt){if(/[#&]k=/.test(pend))sessionStorage.setItem('khp.pend',pend);msg('Willkommen! Tippe auf „Jetzt einrichten“.')}
  if(/[#&]k=/.test(pend)){const c=parse(pend);history.replaceState(null,'',REDIR);if(c){cur=c;ui();if(cfg.via==='app'&&LS.get('tok',null)?.rt)start();else msg('Karte erkannt – tippe auf „Abspielen“.')}}
  ui()})();
 }
