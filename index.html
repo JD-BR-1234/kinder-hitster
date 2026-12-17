@@ -88,10 +88,16 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;overflow-wrap:anywhe
 details{margin-top:14px}summary{font-weight:900;cursor:pointer}ol{padding-left:1.2em}li{margin:6px 0;font-size:15px}
 .mut{color:var(--mut)}#st{font-size:14px}#appBox[hidden]{display:none}
 #emb{position:fixed;left:0;bottom:0;width:320px;height:80px;opacity:0;pointer-events:none;z-index:-1}
+#intro{position:fixed;inset:0;z-index:50;background:#07060d;display:grid;place-items:center;transition:opacity .55s ease .1s}
+#intro img{width:min(46vw,220px);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s ease .15s}
+#intro.go{opacity:0;pointer-events:none}#intro.go img{transform:scale(1.6) rotate(25deg);opacity:0}
+.wrap,.floor{transition:opacity .5s ease .2s}body.boot .wrap,body.boot .floor{opacity:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="intro" hidden><img src="splash-512.png" alt=""></div>
+<script>{const s=matchMedia('(display-mode: standalone)').matches;if(s){document.getElementById('intro').hidden=false;document.body.classList.add('boot')}}</script>
 <div class="wrap">
 <header>
  <h1 class="logo" aria-label="Special Hitster"><span class="sp">Special</span><svg class="cr" viewBox="0 0 48 34" aria-hidden="true"><path d="M4 30 2 8l12 10L24 2l10 16L46 8l-2 22z" fill="none" stroke="#ffd21f" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="hiw" data-t="HITSTER"><span class="hi">HITSTER</span></span><span class="br"></span></h1>
@@ -294,6 +300,10 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#inst').hidden=false});
 addEventListener('appinstalled',()=>{instEv=null;$('#inst').hidden=true});
 $('#inst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#inst').hidden=true};
+
+/* ---------- Intro ---------- */
+{const it=$('#intro');if(!it.hidden){const go=()=>{it.classList.add('go');document.body.classList.remove('boot');setTimeout(()=>it.remove(),900)};
+ const img=it.querySelector('img');(img.complete?Promise.resolve():new Promise(r=>{img.onload=img.onerror=r})).then(()=>setTimeout(go,matchMedia('(prefers-reduced-motion: reduce)').matches?0:350))}else it.remove()}
 
 /* ---------- Start ---------- */
 (async()=>{
